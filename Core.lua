@@ -68,6 +68,7 @@ ns.defaults = {
         enabled = true, mode = "blacklist", list = {}, blacklist = {}, max = 16,
         size = 24, spacing = 3, perRow = 8, offsetY = 4, showTimer = true,
     },
+    spellIDs = true, -- "Spell ID: 123" on aura and spell tooltips, for filling those lists
 }
 
 ns.Print = FrogLib.Util.Printer("PersonalResourceTweaks", "66ccff")

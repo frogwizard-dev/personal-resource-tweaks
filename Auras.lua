@@ -6,7 +6,6 @@ ns.Auras = Auras
 -- "HARMFUL, except these IDs") and it picks and renders the auras itself. That keeps working
 -- in restricted content, where addons can't read aura data at all.
 
-local issecret = FrogLib.issecret
 local KINDS = { "buffs", "debuffs" }
 local containers, signatures = {}, {}
 local styled = { buffs = {}, debuffs = {} } -- per-button region tables, for restyling
@@ -180,14 +179,6 @@ function Auras:Init()
     self:Apply()
 end
 
--- Spell IDs on aura and spell tooltips, so adding one to a list is "hover, read, type".
-if TooltipDataProcessor and Enum.TooltipDataType then
-    local function AddID(tooltip, data)
-        if not data then return end
-        local id = data.id
-        if issecret(id) or not id then return end
-        tooltip:AddLine("Spell ID: " .. id, 0.5, 0.8, 1)
-    end
-    TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.UnitAura, AddID)
-    TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Spell, AddID)
-end
+-- Spell IDs on aura and spell tooltips, so adding one to a list is "hover, read, type" (FrogLib's, one
+-- line with XIVPlayer loaded too).
+FrogLib.Util.SpellIDTooltips(function() return ns.db and ns.db.spellIDs end)

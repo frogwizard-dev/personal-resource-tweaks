@@ -164,7 +164,7 @@ function Config:BuildAuraPage(page, kind)
 
     local header = Label(page, "")
     place(header, 16)
-    place(Label(page, "Tip: hover any buff or spell to see its Spell ID.", "GameFontDisableSmall"), 20)
+    place(Checkbox(page, "Show Spell IDs on buff and spell tooltips", ns.db, "spellIDs"), 26)
 
     local list = ScrollList(page, WIDTH - 36, 138)
 

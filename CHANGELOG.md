@@ -1,5 +1,10 @@
 # PersonalResourceTweaks
 
+## 0.8.7
+
+- **Spell IDs can be turned off**: the "Spell ID: 123" line on buff and spell tooltips now has a setting, "Show Spell IDs on buff and spell tooltips", on the Buffs and Debuffs pages, where the tip about it was. It's on by default, as before; untick it to keep tooltips clean.
+- With XIVPlayer loaded too, the line shows once, and while either addon has it on. Shared code (FrogLib 1.25.0).
+
 ## 0.8.6
 
 - Its chat lines (the frame dump too) wait for the end of combat when they come during it. Shared code (FrogLib 1.13.0): chat lines that come during combat wait for it to end (a line printed in combat taints the chat history, as EllesmereUI found).
